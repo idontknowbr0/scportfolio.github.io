@@ -77,10 +77,10 @@ textarea{min-height:140px;resize:vertical}
 .soc{display:flex;justify-content:center;gap:26px;margin-top:44px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .soc a{color:var(--mute);transition:color .2s}.soc a:hover{color:#fff}
 /* hero */
-.hero{text-align:center}
+.hero{text-align:center;min-height:55vh;display:none;flex-direction:column;justify-content:center}
+.hero.on{display:flex}
 .kicker{font-size:clamp(11px,1.5vw,14px);letter-spacing:.32em;text-transform:uppercase;color:#e5e7eb;margin:0 0 clamp(18px,3vw,36px)}
-.stack{position:relative;font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Franklin Gothic Condensed",sans-serif;font-weight:900;text-transform:uppercase;color:var(--accent);font-size:clamp(76px,19vw,250px);line-height:.8;letter-spacing:-.015em;user-select:none}
-.stack span{display:block}
+.stack{position:relative;font-family:Impact,Haettenschweiler,"Arial Narrow Bold","Franklin Gothic Condensed",sans-serif;font-weight:900;text-transform:uppercase;color:var(--accent);font-size:clamp(44px,11vw,150px);line-height:.9;letter-spacing:-.015em;user-select:none}
 .avatar{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(110px,17vw,230px);aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;border:4px solid var(--bg);background:linear-gradient(160deg,#2a1450,#0d0d0d);box-shadow:0 0 0 2px var(--accent),0 20px 60px rgba(0,0,0,.7)}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
 .avatar svg{width:100%;height:100%;fill:rgba(255,255,255,.28)}
@@ -130,14 +130,11 @@ footer{text-align:center;color:#555;font-size:12px;padding:0 0 40px}
 const SITE = { name: "Sophia Cheng", email: "sophiahcheng3@gmail.com",
   socials: [["YouTube","https://youtube.com/@daisygamerball"],["LinkedIn","https://www.linkedin.com/in/sophiahcheng/"]] };
 
-/* HOME PAGE: set your two-line name, accent colour, portrait and showreel */
+/* HOME PAGE */
 const HERO = {
   kicker: "VIDEO EDITING & GRAPHIC DESIGN",
-  line1: "SOPHIA", line2: "CHENG",           // two stacked display lines
-  accent: "#7e15f2",                      // try #8a1cff
-  avatar: "",                             // image URL, e.g. "me.jpg" (blank = styled placeholder)
-  showreel: { url: "dQw4w9WgXcQ", thumb: "" },   // YouTube / Vimeo / MP4 link or ID
-  social: [["linkedin","https://www.linkedin.com/in/sophiahcheng/"],["mail","mailto:sophiahcheng3@gmail.com"]]  // also: youtube, instagram
+  line1: "SOPHIA", line2: "CHENG",
+  accent: "#7e15f2"
 };
 
 /* Videos: paste any of these per entry —
@@ -207,17 +204,10 @@ const FOLDERS = [
     "https://youtu.be/FNvHkNJu7Wg",
     "https://youtu.be/YV8o4jxYOjU",
     "https://youtu.be/cVAVFRl5Yas",
-    "https://youtu.be/qLtF9O202LM"] },
- { id:"motion-graphics", title:"Motion Graphics", date:"December 2022 - January 2023", tags:"Intros", hue:270, vertical:false,
- videos: [
-    
-  ]
-},
- { id:"personal", title:"Personal Projects", date:"August 2019 - March 2024", tags:"Anime - Cartoons - Games", hue:0, vertical:false,
-   videos:[DEMO,DEMO,DEMO,DEMO] }
+    "https://youtu.be/qLtF9O202LM"] }
 ];
 /* Graphics & photography: add { src:"image.jpg", title:"..." } to show real images */
-const GRAPHICS = ["Thumbnails","Logos","Banners","Overlays","Posters","Social Packs"].map((t,i)=>({title:t,hue:i*55+15}));
+const GRAPHICS = ["Thumbnails"].map((t,i)=>({title:t,hue:i*55+15}));
 const PHOTOS = [[3,4],[4,3],[1,1],[3,4],[4,3],[1,1],[4,3],[3,4]].map((r,i)=>({ratio:r,hue:i*45+20}));
 /* =================================================== */
 
@@ -244,13 +234,9 @@ function embed(p){
 
 const ICONS={linkedin:"M4.98 3.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.800V21h-4z",mail:"M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm9 7.2L4.5 7h15zM4 8.800V17h16V8.800l-8 5.4z",youtube:"M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.200 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2C2 8.800 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 001.8 1.8C5.800 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8C22 15.2 22 12 22 12s0-3.2-.4-4.8zM10 15V9l5.2 3z",instagram:"M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm0 2a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3zm5 3.500a4.5 4.5 0 110 9 4.5 4.5 0 010-9zm0 2a2.5 2.5 0 100 5 2.5 2.5 0 000-5zM17.500 6a1 1 0 110 2 1 1 0 010-2z"};
 function home(){
-  const r=parse(HERO.showreel), H=HERO;
-  const av=H.avatar?`<img src="${esc(H.avatar)}" alt="${esc(H.line1+" "+H.line2)}">`:`<svg viewBox="0 0 100 125" aria-hidden="true"><circle cx="50" cy="48" r="20"/><path d="M10 125c0-30 18-44 40-44s40 14 40 44z"/></svg>`;
-  const soc=H.social.map(([k,u])=>`<a href="${esc(u)}" ${u.startsWith("http")?'target="_blank" rel="noopener"':""} aria-label="${esc(k)}"><svg viewBox="0 0 24 24"><path d="${ICONS[k]||ICONS.mail}"/></svg></a>`).join("");
+  const H=HERO;
   return `<div class="view hero" id="v-home"><p class="kicker">${esc(H.kicker)}</p>
-   <div class="stack" aria-label="${esc(H.line1+" "+H.line2)}"><span>${esc(H.line1)}</span><span>${esc(H.line2)}</span><div class="avatar">${av}</div></div>
-   <div class="reel"><button class="vid" data-reel="1" aria-label="Play showreel">${r.thumb?`<img src="${esc(r.thumb)}" alt="" ${r.fallback?`data-fb="${esc(r.fallback)}" `:""}onerror="if(this.dataset.fb){this.src=this.dataset.fb;delete this.dataset.fb;}else{this.remove();}">`:""}<div class="art" style="--h:270;opacity:${r.thumb?0:1}"></div><span class="play"></span></button></div>
-   <div class="social">${soc}</div></div>`;
+   <div class="stack" aria-label="${esc(H.line1+" "+H.line2)}">${esc(H.line1+" "+H.line2)}</div></div>`;
 }
 function overview(){
   return `<div class="view" id="v-home"><h1>Video Editing</h1><div class="grid">`+
@@ -300,7 +286,7 @@ addEventListener("hashchange",route);
 document.querySelectorAll('.links a').forEach(a=>a.addEventListener("click",()=>{ if(a.hash===location.hash||(!location.hash&&a.hash==="#home")) setTimeout(route) }));
 app.addEventListener("click",e=>{
   const b=e.target.closest(".vid"); if(!b||b.querySelector("iframe,video")) return;
-  const p=b.dataset.reel?parse(HERO.showreel):parse(window._f.videos[+b.dataset.i]);
+  const p=parse(window._f.videos[+b.dataset.i]);
   b.innerHTML=embed(p); b.style.cursor="default";
 });
 app.addEventListener("submit",e=>{
